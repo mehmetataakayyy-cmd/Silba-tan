@@ -13,27 +13,27 @@
 
     body {
       background:
-        radial-gradient(circle at 92% 4%, rgba(255, 200, 20, 0.24), transparent 34%),
-        radial-gradient(circle at 50% 65%, rgba(255, 130, 0, 0.16), transparent 55%),
+        radial-gradient(circle at 90% 4%, rgba(255, 200, 20, 0.24), transparent 34%),
+        radial-gradient(circle at 50% 50%, rgba(255, 130, 0, 0.16), transparent 55%),
         linear-gradient(180deg, #16100a 0%, #0b0805 100%);
       color: #fff8e7;
       font-family: system-ui, -apple-system, sans-serif;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 20px 16px 34px;
+      padding: 20px 16px;
       overflow: hidden;
       position: relative;
     }
 
-    /* Sağ üstteki ⋮ simgesine tam hizalı düz ok dizisi */
+    /* Üst barın sağındaki yatay ••• simgesine uzanan ok dizisi */
     .arrow-track {
       position: fixed;
-      top: 10px;
-      right: 12px;
+      top: 4px;
+      right: 10px;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -42,41 +42,8 @@
       z-index: 3;
     }
 
-    .menu-target-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .menu-target-label {
-      font-size: 13px;
-      font-weight: 800;
-      color: #ffd400;
-      background: rgba(255, 212, 0, 0.14);
-      border: 1px solid rgba(255, 212, 0, 0.45);
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.3px;
-    }
-
-    .menu-dots-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: #ffd400;
-      color: #160e02;
-      font-size: 24px;
-      font-weight: 900;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 16px rgba(255, 212, 0, 0.7);
-    }
-
     .track-arrow {
-      font-size: 52px;
+      font-size: 54px;
       font-weight: 900;
       line-height: 0.82;
       color: #ffd400;
@@ -85,28 +52,27 @@
       animation: chaseArrow 1.2s infinite ease-in-out;
     }
 
-    /* Tam 45 derece tek bir düz çizgi üzerinde sıralama */
-    .track-arrow:nth-of-type(1) {
+    .track-arrow:nth-child(1) {
       margin-right: 4px;
-      margin-top: 2px;
+      margin-top: 0px;
       animation-delay: 0s;
     }
-    .track-arrow:nth-of-type(2) {
+    .track-arrow:nth-child(2) {
       margin-right: 42px;
       margin-top: -6px;
       animation-delay: 0.2s;
     }
-    .track-arrow:nth-of-type(3) {
+    .track-arrow:nth-child(3) {
       margin-right: 80px;
       margin-top: -6px;
       animation-delay: 0.4s;
     }
-    .track-arrow:nth-of-type(4) {
+    .track-arrow:nth-child(4) {
       margin-right: 118px;
       margin-top: -6px;
       animation-delay: 0.6s;
     }
-    .track-arrow:nth-of-type(5) {
+    .track-arrow:nth-child(5) {
       margin-right: 156px;
       margin-top: -6px;
       animation-delay: 0.8s;
@@ -123,66 +89,28 @@
       }
     }
 
-    /* Ortadaki içerik (okların altından başlayacak şekilde konumlandırıldı) */
+    /* Ekrana ortalanmış içerik */
     .content {
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 18px;
       width: 100%;
       max-width: 430px;
       z-index: 2;
     }
 
-    /* Sarı Sil baştan logosu */
-    .logo-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .logo-badge {
-      width: 106px;
-      height: 106px;
-      border-radius: 28px;
-      background: linear-gradient(145deg, #ffe64d, #ffc300 55%, #e69500 100%);
-      border: 3px solid #fff3a1;
-      box-shadow: 0 12px 32px rgba(255, 195, 0, 0.42);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .logo-badge svg {
-      width: 60px;
-      height: 60px;
-      stroke: #160e02;
-      fill: none;
-      stroke-width: 2.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .logo-title {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      color: #ffd400;
-      text-shadow: 0 0 18px rgba(255, 212, 0, 0.35);
-    }
-
-    /* Ana metin */
     .main-instruction {
       width: 100%;
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 900;
-      line-height: 1.28;
+      line-height: 1.3;
       color: #ffffff;
       background: rgba(255, 200, 0, 0.1);
       border: 2px solid rgba(255, 212, 0, 0.45);
       border-radius: 22px;
-      padding: 18px 20px;
+      padding: 22px 20px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
@@ -208,9 +136,10 @@
       background: #ffd400;
       color: #160e02;
       font-weight: 900;
-      font-size: 18px;
+      font-size: 15px;
+      letter-spacing: 1px;
       line-height: 1;
-      padding: 2px 7px;
+      padding: 4px 8px;
       border-radius: 6px;
     }
   </style>
@@ -218,10 +147,6 @@
 <body>
 
   <div class="arrow-track" aria-hidden="true">
-    <div class="menu-target-row">
-      <span class="menu-target-label">BURAYA BAS</span>
-      <span class="menu-dots-icon">⋮</span>
-    </div>
     <div class="track-arrow">↗</div>
     <div class="track-arrow">↗</div>
     <div class="track-arrow">↗</div>
@@ -230,25 +155,13 @@
   </div>
 
   <div class="content">
-    <div class="logo-wrap">
-      <div class="logo-badge" aria-label="Sil baştan logosu">
-        <svg viewBox="0 0 64 64">
-          <path d="M48 22A18 18 0 1 0 50 38" />
-          <polyline points="42 22 50 22 50 14" />
-          <path d="M25 39L39 25" />
-          <path d="M25 25L39 39" />
-        </svg>
-      </div>
-      <div class="logo-title">Sil baştan</div>
-    </div>
-
     <div class="main-instruction">
       <span>Sil baştan</span> telegrama katıl<br />
       <span>okları takip et</span>
     </div>
 
     <div class="sub-step">
-      Sağ üstteki <span class="inline-dots">⋮</span> simgesinden <b>Tarayıcıda Aç</b>'a bas
+      Üstteki <span class="inline-dots">•••</span> simgesinden <b>Tarayıcıda Aç</b>'a bas
     </div>
   </div>
 
