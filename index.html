@@ -1,140 +1,150 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sil Baştan</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sil Baştan · Telegram Grubu</title>
+<style>
+:root {
+  --bg: #fbf7ef;
+  --glow: #ffe2a8;
+  --card: #ffffff;
+  --text: #1d1608;
+  --muted: #7a6c52;
+  --accent: #f59e0b;
+  --soft: #fff1d0;
+  --tg: #229ed9;
+  --shadow: 0 20px 50px rgba(120, 80, 0, .15);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #120d06; --glow: #4a3208; --card: #1d1609; --text: #fff8e7;
+    --muted: #b7a583; --accent: #fbbf24; --soft: #3a2a07; --tg: #3cb4ec;
+    --shadow: 0 20px 50px rgba(0, 0, 0, .55);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #120d06; --glow: #4a3208; --card: #1d1609; --text: #fff8e7;
+  --muted: #b7a583; --accent: #fbbf24; --soft: #3a2a07; --tg: #3cb4ec;
+  --shadow: 0 20px 50px rgba(0, 0, 0, .55);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  background: radial-gradient(120% 60% at 100% 0%, var(--glow), transparent 60%), var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+}
 
-    body {
-      background:
-        radial-gradient(circle at 92% 4%, rgba(255, 196, 0, 0.25), transparent 35%),
-        linear-gradient(180deg, #17110a 0%, #0b0805 100%);
-      color: #fff8e7;
-      font-family: system-ui, -apple-system, sans-serif;
-      min-height: 100dvh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 20px;
-      overflow: hidden;
-      position: relative;
-    }
+/* Üç noktayı işaret eden halka */
+.ring {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  right: 8px;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  animation: ring 1.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes ring {
+  0% { transform: scale(.7); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
 
-    /* Sağ üstteki ••• menüsünü gösteren oklar */
-    .arrows-right-top {
-      position: fixed;
-      top: 6px;
-      right: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      pointer-events: none;
-      user-select: none;
-    }
+/* Köşeye doğru akan oklar */
+.arrow {
+  position: fixed;
+  width: 46px; height: 46px;
+  color: var(--accent);
+  filter: drop-shadow(0 4px 10px rgba(245, 158, 11, .5));
+  opacity: .2;
+  animation: flow 1.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.arrow.a1 { top: calc(env(safe-area-inset-top, 0px) + 62px);  right: 22px; animation-delay: .5s; }
+.arrow.a2 { top: calc(env(safe-area-inset-top, 0px) + 100px); right: 58px; animation-delay: .25s; }
+.arrow.a3 { top: calc(env(safe-area-inset-top, 0px) + 138px); right: 94px; animation-delay: 0s; }
+@keyframes flow {
+  0%, 100% { opacity: .2; transform: translate(-4px, 4px); }
+  50% { opacity: 1; transform: translate(3px, -3px); }
+}
 
-    .arrow {
-      font-size: 56px;
-      font-weight: 900;
-      line-height: 0.82;
-      color: #ffbe0b;
-      text-shadow: 0 0 18px rgba(255, 190, 11, 0.8);
-      animation: arrowPulse 1s infinite ease-in-out;
-    }
-
-    .arrow:nth-child(1) {
-      margin-right: 2px;
-      animation-delay: 0s;
-    }
-    .arrow:nth-child(2) {
-      margin-right: 40px;
-      margin-top: -6px;
-      animation-delay: 0.15s;
-    }
-    .arrow:nth-child(3) {
-      margin-right: 78px;
-      margin-top: -6px;
-      animation-delay: 0.3s;
-    }
-    .arrow:nth-child(4) {
-      margin-right: 116px;
-      margin-top: -6px;
-      animation-delay: 0.45s;
-    }
-    .arrow:nth-child(5) {
-      margin-right: 154px;
-      margin-top: -6px;
-      animation-delay: 0.6s;
-    }
-
-    @keyframes arrowPulse {
-      0%, 100% {
-        opacity: 0.35;
-        transform: scale(0.95);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.08);
-      }
-    }
-
-    .box {
-      max-width: 390px;
-      width: 100%;
-      background: rgba(255, 190, 11, 0.12);
-      border: 2px solid #ffbe0b;
-      border-radius: 24px;
-      padding: 26px 20px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-    }
-
-    .brand {
-      font-size: 22px;
-      font-weight: 900;
-      color: #ffbe0b;
-      margin-bottom: 10px;
-    }
-
-    .main-text {
-      font-size: 28px;
-      font-weight: 900;
-      line-height: 1.25;
-      color: #ffffff;
-      margin-bottom: 14px;
-    }
-
-    .sub-pill {
-      display: inline-block;
-      background: linear-gradient(135deg, #ff9f1c, #ffbe0b);
-      color: #160d02;
-      font-size: 20px;
-      font-weight: 900;
-      padding: 10px 20px;
-      border-radius: 14px;
-    }
-  </style>
+.card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--card);
+  border-radius: 28px;
+  padding: 32px 26px 28px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.tg {
+  width: 68px; height: 68px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--tg);
+  display: grid; place-items: center;
+  box-shadow: 0 10px 24px rgba(34, 158, 217, .4);
+}
+.tg svg { width: 34px; height: 34px; margin-left: -3px; }
+.brand {
+  font-size: 13px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+h1 {
+  font-size: 25px; line-height: 1.25;
+  font-weight: 800; letter-spacing: -.02em;
+  margin-bottom: 22px;
+}
+.steps { list-style: none; padding: 0; display: grid; gap: 10px; text-align: left; }
+.steps li {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--soft);
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-size: 16px; line-height: 1.35;
+}
+.steps b { font-weight: 700; }
+.n {
+  flex: none;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent); color: #1d1608;
+  font-weight: 800; font-size: 14px;
+  display: grid; place-items: center;
+}
+.dots { display: inline-flex; gap: 3px; vertical-align: middle; margin: 0 2px; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: block; }
+@media (prefers-reduced-motion: reduce) { .ring, .arrow { animation: none; opacity: 1; } }
+</style>
 </head>
 <body>
 
-  <div class="arrows-right-top" aria-hidden="true">
-    <div class="arrow">↗</div>
-    <div class="arrow">↗</div>
-    <div class="arrow">↗</div>
-    <div class="arrow">↗</div>
-    <div class="arrow">↗</div>
-  </div>
+<div class="ring" aria-hidden="true"></div>
+<svg class="arrow a3" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38 L36 12"/><path d="M18 11 H37 V30"/></svg>
+<svg class="arrow a2" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38 L36 12"/><path d="M18 11 H37 V30"/></svg>
+<svg class="arrow a1" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38 L36 12"/><path d="M18 11 H37 V30"/></svg>
 
-  <div class="box">
-    <div class="brand">Sil Baştan</div>
-    <div class="main-text">Sağ üstteki ••• bas</div>
-    <div class="sub-pill">Tarayıcıda Aç</div>
+<main class="card">
+  <div class="tg" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 3.4 2.7 10.8c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.3 4.8 3.5c.9.5 1.5.2 1.7-.8L23 4.9c.3-1.3-.5-1.9-1.1-1.5ZM9 13.4l9.3-5.9c.4-.3.8-.1.5.2l-7.7 7-.3 3.2L9 13.4Z"/></svg>
   </div>
+  <div class="brand">Sil Baştan</div>
+  <h1>Telegram grubuna katılmak için</h1>
+  <ol class="steps">
+    <li><span class="n">1</span><span>Sağ üstteki <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> üç noktaya dokun</span></li>
+    <li><span class="n">2</span><span><b>Tarayıcıda Aç</b> seçeneğini seç</span></li>
+  </ol>
+</main>
 
 </body>
 </html>
