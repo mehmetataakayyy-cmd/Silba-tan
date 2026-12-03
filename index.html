@@ -11,10 +11,13 @@
       padding: 0;
     }
     body {
-      background: radial-gradient(circle at top, #2a1810 0%, #120c09 70%);
-      color: #fff8ee;
-      font-family: sans-serif;
-      height: 100vh;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(255, 145, 0, 0.28), transparent 42%),
+        radial-gradient(circle at 50% 65%, rgba(255, 94, 26, 0.22), transparent 55%),
+        linear-gradient(180deg, #1b0e08 0%, #0e0805 100%);
+      color: #fff7eb;
+      font-family: system-ui, -apple-system, sans-serif;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -22,124 +25,158 @@
       text-align: center;
       padding: 20px;
       overflow: hidden;
+      position: relative;
     }
-    .top-giant-arrow {
+
+    /* Sağ üstteki dev yönlendirme oku */
+    .giant-corner-arrow {
       position: fixed;
-      top: 8px;
-      right: 12px;
-      font-size: 112px;
-      line-height: 0.85;
-      color: #ff9f1c;
-      text-shadow: 0 0 24px rgba(255, 159, 28, 0.75);
-      animation: pointUpRight 0.85s infinite alternate ease-in-out;
+      top: 6px;
+      right: 10px;
+      font-size: 132px;
+      line-height: 0.8;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffe066, #ff9f1c, #ff5400);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 22px rgba(255, 159, 28, 0.7));
+      animation: cornerThrust 0.75s infinite alternate ease-in-out;
       pointer-events: none;
       user-select: none;
     }
-    @keyframes pointUpRight {
-      from {
-        transform: translate(0, 4px) scale(1);
+
+    @keyframes cornerThrust {
+      0% {
+        transform: translate(0, 4px) scale(0.98);
       }
-      to {
-        transform: translate(8px, -8px) scale(1.06);
+      100% {
+        transform: translate(10px, -10px) scale(1.07);
       }
     }
-    .center-guide {
+
+    /* Ortadaki yapı */
+    .stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
-      margin-top: 24px;
+      gap: 22px;
+      margin-top: 38px;
+      z-index: 2;
     }
-    .dots-ring {
+
+    .orbit {
       position: relative;
-      width: 190px;
-      height: 190px;
+      width: 220px;
+      height: 220px;
       display: flex;
       justify-content: center;
       align-items: center;
     }
-    .dots-box {
-      background: linear-gradient(135deg, #ff7b00, #ffb703);
-      color: #1b0e05;
-      font-size: 46px;
+
+    .dots-pill {
+      background: linear-gradient(135deg, #ff6b00 0%, #ffaa00 55%, #ffd166 100%);
+      color: #190b03;
+      font-size: 54px;
       font-weight: 900;
-      letter-spacing: 4px;
-      padding: 16px 28px;
-      border-radius: 22px;
-      box-shadow: 0 10px 30px rgba(255, 123, 0, 0.45);
+      letter-spacing: 6px;
+      padding: 18px 34px;
+      border-radius: 26px;
+      border: 3px solid #fff0c2;
+      box-shadow:
+        0 14px 36px rgba(255, 123, 0, 0.5),
+        inset 0 2px 6px rgba(255, 255, 255, 0.55);
       line-height: 1;
     }
-    .ring-arrow {
+
+    .pointer-arrow {
       position: absolute;
-      font-size: 38px;
+      font-size: 44px;
       font-weight: 900;
-      color: #ffd166;
-      text-shadow: 0 2px 12px rgba(255, 183, 3, 0.65);
-      animation: pulseArrow 1s infinite alternate ease-in-out;
+      color: #ffb703;
+      text-shadow: 0 0 16px rgba(255, 183, 3, 0.8);
+      user-select: none;
     }
-    .ring-arrow.top {
+
+    .pointer-arrow.top {
       top: 0;
       left: 50%;
       transform: translateX(-50%);
+      animation: moveDown 0.8s infinite alternate ease-in-out;
     }
-    .ring-arrow.bottom {
+    .pointer-arrow.bottom {
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
+      animation: moveUp 0.8s infinite alternate ease-in-out;
     }
-    .ring-arrow.left {
-      left: 0;
+    .pointer-arrow.left {
+      left: 2px;
       top: 50%;
       transform: translateY(-50%);
+      animation: moveRight 0.8s infinite alternate ease-in-out;
     }
-    .ring-arrow.right {
-      right: 0;
+    .pointer-arrow.right {
+      right: 2px;
       top: 50%;
       transform: translateY(-50%);
+      animation: moveLeft 0.8s infinite alternate ease-in-out;
     }
-    @keyframes pulseArrow {
-      from {
-        opacity: 0.75;
-        filter: brightness(0.95);
-      }
-      to {
-        opacity: 1;
-        filter: brightness(1.25);
-      }
+
+    @keyframes moveDown {
+      from { transform: translate(-50%, -4px); }
+      to   { transform: translate(-50%, 8px); }
     }
-    .browser-cta {
-      background: linear-gradient(135deg, #ff5400, #ffbd00);
-      color: #160b04;
-      font-size: 28px;
+    @keyframes moveUp {
+      from { transform: translate(-50%, 4px); }
+      to   { transform: translate(-50%, -8px); }
+    }
+    @keyframes moveRight {
+      from { transform: translate(-4px, -50%); }
+      to   { transform: translate(8px, -50%); }
+    }
+    @keyframes moveLeft {
+      from { transform: translate(4px, -50%); }
+      to   { transform: translate(-8px, -50%); }
+    }
+
+    .action-banner {
+      background: linear-gradient(135deg, #ff5400 0%, #ff8800 50%, #ffc300 100%);
+      color: #160902;
+      font-size: 30px;
       font-weight: 900;
-      padding: 16px 32px;
-      border-radius: 18px;
-      letter-spacing: 0.5px;
-      box-shadow: 0 10px 28px rgba(255, 140, 0, 0.45);
-      border: 2px solid #ffe599;
+      padding: 18px 36px;
+      border-radius: 20px;
+      border: 2px solid #ffe8a3;
+      letter-spacing: 0.6px;
+      box-shadow: 0 12px 34px rgba(255, 136, 0, 0.48);
     }
-    .sub-hint {
+
+    .step-note {
       font-size: 16px;
-      color: #ffd8a8;
-      font-weight: 600;
+      font-weight: 700;
+      color: #ffd699;
+      background: rgba(255, 159, 28, 0.12);
+      border: 1px solid rgba(255, 183, 3, 0.28);
+      padding: 10px 18px;
+      border-radius: 999px;
     }
   </style>
 </head>
 <body>
 
-  <div class="top-giant-arrow">↗</div>
+  <div class="giant-corner-arrow">↗</div>
 
-  <div class="center-guide">
-    <div class="dots-ring">
-      <span class="ring-arrow top">↓</span>
-      <div class="dots-box">•••</div>
-      <span class="ring-arrow bottom">↑</span>
-      <span class="ring-arrow left">→</span>
-      <span class="ring-arrow right">←</span>
+  <div class="stage">
+    <div class="orbit">
+      <span class="pointer-arrow top">↓</span>
+      <div class="dots-pill">•••</div>
+      <span class="pointer-arrow bottom">↑</span>
+      <span class="pointer-arrow left">→</span>
+      <span class="pointer-arrow right">←</span>
     </div>
 
-    <div class="browser-cta">TARAYICIDA AÇ</div>
-    <div class="sub-hint">Sağ üst menüden "Tarayıcıda Aç" seçeneğine bas</div>
+    <div class="action-banner">TARAYICIDA AÇ</div>
+    <div class="step-note">Sağ üstteki ••• menüsüne bas → Tarayıcıda Aç</div>
   </div>
 
 </body>
