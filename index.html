@@ -40,41 +40,58 @@ body {
   display: grid;
   place-items: center;
   padding: 24px;
+  padding-top: 110px;
   overflow: hidden;
 }
 
-/* Üç noktayı işaret eden halka */
-.ring {
+/* Üç nokta sayfanın DIŞINDA, üstteki uygulama çubuğunda.
+   Oklar sağ üst kenardan yukarı doğru akıyor. */
+.up {
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 8px);
-  right: 8px;
-  width: 48px; height: 48px;
-  border-radius: 50%;
-  border: 3px solid var(--accent);
-  animation: ring 1.4s ease-out infinite;
+  top: calc(env(safe-area-inset-top, 0px) + 0px);
+  right: 5px;
+  width: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   pointer-events: none;
 }
-@keyframes ring {
-  0% { transform: scale(.7); opacity: 1; }
-  100% { transform: scale(1.5); opacity: 0; }
-}
-
-/* Köşeye doğru akan oklar */
-.arrow {
-  position: fixed;
-  width: 46px; height: 46px;
+.up svg {
+  width: 46px; height: 34px;
+  margin-bottom: -10px;
   color: var(--accent);
-  filter: drop-shadow(0 4px 10px rgba(245, 158, 11, .5));
+  filter: drop-shadow(0 3px 8px rgba(245, 158, 11, .55));
   opacity: .2;
-  animation: flow 1.2s ease-in-out infinite;
+  animation: rise 1.1s ease-in-out infinite;
+}
+.up svg:nth-child(1) { animation-delay: 0s; }
+.up svg:nth-child(2) { animation-delay: .2s; }
+.up svg:nth-child(3) { animation-delay: .4s; }
+@keyframes rise {
+  0%, 100% { opacity: .2; transform: translateY(6px); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+.up-label {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 52px);
+  right: 62px;
+  background: var(--accent);
+  color: #1d1608;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, .4);
   pointer-events: none;
 }
-.arrow.a1 { top: calc(env(safe-area-inset-top, 0px) + 62px);  right: 22px; animation-delay: .5s; }
-.arrow.a2 { top: calc(env(safe-area-inset-top, 0px) + 100px); right: 58px; animation-delay: .25s; }
-.arrow.a3 { top: calc(env(safe-area-inset-top, 0px) + 138px); right: 94px; animation-delay: 0s; }
-@keyframes flow {
-  0%, 100% { opacity: .2; transform: translate(-4px, 4px); }
-  50% { opacity: 1; transform: translate(3px, -3px); }
+.up-label::after {
+  content: "";
+  position: absolute;
+  right: -6px; top: 14px;
+  width: 12px; height: 12px;
+  background: var(--accent);
+  transform: rotate(45deg);
+  border-radius: 2px;
 }
 
 .card {
@@ -82,19 +99,19 @@ body {
   max-width: 360px;
   background: var(--card);
   border-radius: 28px;
-  padding: 32px 26px 28px;
+  padding: 30px 24px 26px;
   text-align: center;
   box-shadow: var(--shadow);
 }
 .tg {
-  width: 68px; height: 68px;
-  margin: 0 auto 18px;
+  width: 64px; height: 64px;
+  margin: 0 auto 16px;
   border-radius: 50%;
   background: var(--tg);
   display: grid; place-items: center;
   box-shadow: 0 10px 24px rgba(34, 158, 217, .4);
 }
-.tg svg { width: 34px; height: 34px; margin-left: -3px; }
+.tg svg { width: 32px; height: 32px; margin-left: -3px; }
 .brand {
   font-size: 13px; font-weight: 700;
   letter-spacing: .14em; text-transform: uppercase;
@@ -102,9 +119,9 @@ body {
   margin-bottom: 8px;
 }
 h1 {
-  font-size: 25px; line-height: 1.25;
+  font-size: 24px; line-height: 1.25;
   font-weight: 800; letter-spacing: -.02em;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 .steps { list-style: none; padding: 0; display: grid; gap: 10px; text-align: left; }
 .steps li {
@@ -124,15 +141,17 @@ h1 {
 }
 .dots { display: inline-flex; gap: 3px; vertical-align: middle; margin: 0 2px; }
 .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: block; }
-@media (prefers-reduced-motion: reduce) { .ring, .arrow { animation: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .up svg { animation: none; opacity: 1; } }
 </style>
 </head>
 <body>
 
-<div class="ring" aria-hidden="true"></div>
-<svg class="arrow a3" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38 L36 12"/><path d="M18 11 H37 V30"/></svg>
-<svg class="arrow a2" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38 L36 12"/><path d="M18 11 H37 V30"/></svg>
-<svg class="arrow a1" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38 L36 12"/><path d="M18 11 H37 V30"/></svg>
+<div class="up" aria-hidden="true">
+  <svg viewBox="0 0 48 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26 L24 9 L40 26"/></svg>
+  <svg viewBox="0 0 48 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26 L24 9 L40 26"/></svg>
+  <svg viewBox="0 0 48 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26 L24 9 L40 26"/></svg>
+</div>
+<div class="up-label" aria-hidden="true">Üç nokta yukarıda</div>
 
 <main class="card">
   <div class="tg" aria-hidden="true">
@@ -141,7 +160,7 @@ h1 {
   <div class="brand">Sil Baştan</div>
   <h1>Telegram grubuna katılmak için</h1>
   <ol class="steps">
-    <li><span class="n">1</span><span>Sağ üstteki <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> üç noktaya dokun</span></li>
+    <li><span class="n">1</span><span>TikTok çubuğunda sağ üstteki <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> üç noktaya dokun</span></li>
     <li><span class="n">2</span><span><b>Tarayıcıda Aç</b> seçeneğini seç</span></li>
   </ol>
 </main>
