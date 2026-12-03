@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #0d0d0d;
+      color: #ffffff;
+      font-family: sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .top-arrow {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      animation: bounce 1s infinite alternate;
+    }
+    .arrow-icon {
+      font-size: 72px;
+      line-height: 1;
+      color: #d4af37;
+      font-weight: bold;
+    }
+    .arrow-text {
+      background: #d4af37;
+      color: #0d0d0d;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      margin-top: 4px;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+    }
+    @keyframes bounce {
+      from { transform: translate(0, 0); }
+      to { transform: translate(6px, -8px); }
+    }
+    .btn {
+      background: #d4af37;
+      color: #0d0d0d;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 18px 36px;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-arrow">
+    <div class="arrow-icon">↗</div>
+    <div class="arrow-text">⋮ Tarayıcıda Aç</div>
+  </div>
+
+  <a class="btn" href="https://t.me/+9rg5DMwLyHE0NmM0">Telegram'ı Aç</a>
+
+  <script>
+    window.location.href = "https://t.me/+9rg5DMwLyHE0NmM0";
+  </script>
+
+</body>
+</html>
