@@ -32,6 +32,7 @@
   --shadow: 0 20px 50px rgba(0, 0, 0, .55);
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
 html, body { height: 100%; }
 body {
   background: radial-gradient(120% 60% at 100% 0%, var(--glow), transparent 60%), var(--bg);
@@ -40,15 +41,14 @@ body {
   display: grid;
   place-items: center;
   padding: 24px;
-  padding-top: 110px;
   overflow: hidden;
 }
+body.inapp { padding-top: 110px; }
 
-/* Üç nokta sayfanın DIŞINDA, üstteki uygulama çubuğunda.
-   Oklar sağ üst kenardan yukarı doğru akıyor. */
+/* Üç nokta sayfanın DIŞINDA, üstteki uygulama çubuğunda. */
 .up {
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 0px);
+  top: env(safe-area-inset-top, 0px);
   right: 5px;
   width: 46px;
   display: flex;
@@ -141,29 +141,81 @@ h1 {
 }
 .dots { display: inline-flex; gap: 3px; vertical-align: middle; margin: 0 2px; }
 .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: block; }
+
+/* Yönlendirme ekranı */
+.sub { color: var(--muted); font-size: 16px; line-height: 1.45; margin-bottom: 22px; }
+.btn {
+  display: block;
+  background: var(--tg);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 17px;
+  padding: 15px 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(34, 158, 217, .35);
+}
 @media (prefers-reduced-motion: reduce) { .up svg { animation: none; opacity: 1; } }
 </style>
 </head>
 <body>
 
-<div class="up" aria-hidden="true">
-  <svg viewBox="0 0 48 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26 L24 9 L40 26"/></svg>
-  <svg viewBox="0 0 48 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26 L24 9 L40 26"/></svg>
-  <svg viewBox="0 0 48 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26 L24 9 L40 26"/></svg>
-</div>
-<div class="up-label" aria-hidden="true">Üç nokta yukarıda</div>
-
-<main class="card">
-  <div class="tg" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 3.4 2.7 10.8c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.3 4.8 3.5c.9.5 1.5.2 1.7-.8L23 4.9c.3-1.3-.5-1.9-1.1-1.5ZM9 13.4l9.3-5.9c.4-.3.8-.1.5.2l-7.7 7-.3 3.2L9 13.4Z"/></svg>
+<!-- 1) TikTok / Instagram gibi uygulama içi tarayıcıda görünen ekran -->
+<section id="inapp" hidden>
+  <div class="up" aria-hidden="true">
+    <svg viewBox="0 0 48 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26 L24 9 L40 26"/></svg>
+    <svg viewBox="0 0 48 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26 L24 9 L40 26"/></svg>
+    <svg viewBox="0 0 48 34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26 L24 9 L40 26"/></svg>
   </div>
-  <div class="brand">Sil Baştan</div>
-  <h1>Telegram grubuna katılmak için</h1>
-  <ol class="steps">
-    <li><span class="n">1</span><span>TikTok çubuğunda sağ üstteki <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> üç noktaya dokun</span></li>
-    <li><span class="n">2</span><span><b>Tarayıcıda Aç</b> seçeneğini seç</span></li>
-  </ol>
-</main>
+  <div class="up-label" aria-hidden="true">Üç nokta yukarıda</div>
+
+  <main class="card">
+    <div class="tg" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 3.4 2.7 10.8c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.3 4.8 3.5c.9.5 1.5.2 1.7-.8L23 4.9c.3-1.3-.5-1.9-1.1-1.5ZM9 13.4l9.3-5.9c.4-.3.8-.1.5.2l-7.7 7-.3 3.2L9 13.4Z"/></svg>
+    </div>
+    <div class="brand">Sil Baştan</div>
+    <h1>Telegram grubuna katılmak için</h1>
+    <ol class="steps">
+      <li><span class="n">1</span><span>Sağ üstteki <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> üç noktaya dokun</span></li>
+      <li><span class="n">2</span><span><b>Tarayıcıda Aç</b> seçeneğini seç</span></li>
+    </ol>
+  </main>
+</section>
+
+<!-- 2) Normal tarayıcıda görünen ekran: direkt Telegram'a atar -->
+<section id="redirect" hidden>
+  <main class="card">
+    <div class="tg" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 3.4 2.7 10.8c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.3 4.8 3.5c.9.5 1.5.2 1.7-.8L23 4.9c.3-1.3-.5-1.9-1.1-1.5ZM9 13.4l9.3-5.9c.4-.3.8-.1.5.2l-7.7 7-.3 3.2L9 13.4Z"/></svg>
+    </div>
+    <div class="brand">Sil Baştan</div>
+    <h1>Telegram açılıyor…</h1>
+    <p class="sub">Açılmazsa aşağıdaki butona dokun.</p>
+    <a id="go" class="btn" href="#">Telegram'a Katıl</a>
+  </main>
+</section>
+
+<script>
+  // >>> BURAYA KENDİ TELEGRAM GRUP LİNKİNİ YAZ <<<
+  var TELEGRAM = "https://t.me/KULLANICI_ADI";
+
+  var ua = navigator.userAgent || "";
+  // TikTok, Instagram, Facebook gibi uygulama içi tarayıcılar
+  var inApp = /TikTok|musical_ly|Bytedance|ByteLocale|trill|Instagram|FBAN|FBAV|FB_IAB/i.test(ua);
+  var linkReady = TELEGRAM.indexOf("KULLANICI_ADI") === -1;
+
+  if (linkReady) document.getElementById("go").href = TELEGRAM;
+
+  if (inApp) {
+    document.body.classList.add("inapp");
+    document.getElementById("inapp").hidden = false;
+  } else {
+    document.getElementById("redirect").hidden = false;
+    if (linkReady) {
+      setTimeout(function () { location.replace(TELEGRAM); }, 300);
+    }
+  }
+</script>
 
 </body>
 </html>
